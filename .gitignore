@@ -1,0 +1,63 @@
+
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Sistema operacional
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# IDEs e editores
+.vscode/
+.idea/
+
+# Credenciais e variáveis de ambiente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Arquivos temporários
+*.part
+*.tmp
+*.bak
+
+# Documentos originais da CVM
+data/raw/cvm/documents/*
+!data/raw/cvm/documents/.gitkeep
+
+# Índices anuais da CVM
+data/raw/cvm/indexes/*
+!data/raw/cvm/indexes/.gitkeep
+
+# Respostas brutas das consultas
+data/raw/cvm/historical_responses/*
+!data/raw/cvm/historical_responses/.gitkeep
+
+# Dados processados
+data/processed/**/*
+!data/processed/**/.gitkeep
+
+# Exportações
+data/exports/*
+!data/exports/.gitkeep
+
+# Logs de download
+logs/downloads.csv
+*.log
+
+# Arquivos compactados
+*.zip
+*.tar.gz
+*.rar
+*.7z
