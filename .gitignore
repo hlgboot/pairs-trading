@@ -54,6 +54,7 @@ data/exports/*
 
 # Logs de download
 logs/downloads.csv
+logs/extraction.csv
 *.log
 
 # Arquivos compactados
@@ -61,3 +62,6 @@ logs/downloads.csv
 *.tar.gz
 *.rar
 *.7z
+
+# Resultados da auditoria
+/data/audit/

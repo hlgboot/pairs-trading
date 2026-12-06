@@ -28,4 +28,16 @@ def identify_format(content: bytes) -> str:
         ):
             return "modern"
 
-    raise ValueError("Formato de documento desconhecido")
+        if any(
+            re.search(
+                r"(ITR|DFP)HDR\.001$",
+                name,
+                re.IGNORECASE
+            )
+            for name in names
+        ):
+            return "cvmwin"
+
+    raise ValueError(
+        "Formato de documento desconhecido"
+    )

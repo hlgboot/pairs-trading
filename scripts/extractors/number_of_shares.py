@@ -1,6 +1,7 @@
 
 from datetime import datetime
 import xml.etree.ElementTree as ET
+from scripts.readers import cvmwin_format
 
 from scripts.readers.document import identify_format
 from scripts.readers import legacy_format
@@ -50,6 +51,21 @@ def extract_fields(
         result[key] = int(value)
 
     return result
+
+
+def extract_cvmwin(content: bytes):
+
+    metadata = cvmwin_format.read_metadata(content)
+
+    capital = cvmwin_format.read_capital(content)
+
+    capital.pop("LAYOUT")
+
+    return (
+        capital,
+        metadata["QUANTITY_SCALE"],
+        metadata["DATE"]
+    )
 
 
 def extract_legacy(content: bytes) -> tuple:
@@ -122,9 +138,20 @@ def extract_number_of_shares(content: bytes) -> dict:
 
         result, scale, date = extract_legacy(content)
 
-    else:
+    elif document_format == "modern":
 
         result, scale, date = extract_modern(content)
+
+    elif document_format == "cvmwin":
+
+        result, scale, date = extract_cvmwin(content)
+
+    else:
+
+        raise ValueError(
+            f"Formato não suportado: {document_format}"
+        )
+
 
     if scale not in SHARE_SCALES:
         raise ValueError(f"Escala desconhecida: {scale}")

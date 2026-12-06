@@ -19,6 +19,8 @@ TESTS_DIR = ROOT_DIR / "tests"
 FIXTURES_DIR = TESTS_DIR / "fixtures"
 LEGACY_DIR = ROOT_DIR / "legacy"
 
+AUDIT_DIR = DATA_DIR / "audit"
+
 
 # Dados brutos
 
